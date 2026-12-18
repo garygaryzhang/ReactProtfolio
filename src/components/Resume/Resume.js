@@ -1,115 +1,71 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import Button from "react-bootstrap/Button";
 import Particle from "../Particle";
 import Resumecontent from "./ResumeContent";
-import axios from "axios";
 import pdf from "../../Assets/Resume.pdf";
 import { AiOutlineDownload } from "react-icons/ai";
 
 function Resume() {
-  const uri = "https://porfolio-backend.vercel.app/ranks/getRanks";
-  const [spojRank, upadteSpojRank] = useState(0);
-  const [hackerrank, upadteHackerank] = useState(0);
-  const [sem, upadateSem] = useState(0);
-  const [cgpa, upadteCgpa] = useState(0);
-
-  useEffect(() => {
-    axios
-      .get(uri)
-      .then((res) => {
-        upadteSpojRank(res.data.message[0].spojRank);
-        upadteHackerank(res.data.message[1].hackerrank);
-        upadteCgpa(res.data.message[2].cgpa);
-        upadateSem(res.data.message[3].sem);
-      })
-      .catch((err) => {
-        console.log(err);
-      });
-  }, []);
-
   return (
     <Container fluid className="resume-section">
       <Particle />
       <Container>
-        {<Row style={{ justifyContent: "center", position: "relative" }}>
-          <Button variant="primary" href={pdf} target="_blank">
+        <Row style={{ justifyContent: "center", position: "relative" }}>
+          <Button variant="primary" href={pdf} target="_blank" rel="noreferrer">
             <AiOutlineDownload />
             &nbsp;Download CV
           </Button>
-        </Row>}
+        </Row>
         <Row className="resume">
           <Col md={6} className="resume-left">
             <h3 className="resume-title">Experience</h3>
             <Resumecontent
-              companyInfo="Alliance Bernstein - Nashville, TN, USA"
-              title="Software Developer"
-              date="November 2021 - Current"
+              companyInfo="AllianceBernstein (AB) - Nashville, TN, USA"
+              title="Assistant Vice President, Programmer Analyst (Tech Lead) · Promoted in 2025"
+              date="November 2021 - Present"
               content={[
-                "ERP Applications on Desktop/Mobile/Tablet/Web Service Integration/Windows Service.",
-                "Developing, implementing and maintaining a windows desktop, service application: MerchantAg and MerchantSRV, primarily developed in .NET 4.8 and Microsoft SQL Server 2017.",
-                "Developing, implementing and maintaining an Android, iOS and UWP mobile application: MagMobile, developed in Xamarin 5.0.0 and Asp.Net WebApi 5.2.7.",
-                "Developing, implementing and maintaining an UWP application: MagExpress, developed in UWP 1.21.0 and Entity Framework Core 1.1.1.",
-                "Developing, implementing and maintaining public, internal APIs and APIs for third party integrations, primarily developed in Asp.Net Core 2.0.2.",
-                "Designing and Building Windwos Forms, mobile UI and Xaml Forms using infragistics UltimateUI for Windows Forms Xamarin Forms and WPF as UI layer/view.",
-                "Creating business logic, DTOs using C#, LINQ and SQL.",
+                "Lead the team behind MAP, the portfolio construction and fee platform for AB's $165B private wealth business. Guide architecture decisions, assess release readiness for the five-person team, and review all MAP pull requests.",
+                "Coached developers on WPF, asynchronous programming, concurrency control, and SQL; resolved concurrency issues across WPF screens by tracing and correcting message flow.",
+                "Served as AB's lead in the 2025 AB/Equitable innovation program (H-Labs IV). Both proposals, an AI-powered knowledge base and an agentic workflow for system integration, advanced to the Innovation Jam and final presentation.",
+                "Ported legacy MAP to AB's WPF desktop platform. Building the web version of MAP 2.0 with Svelte 5 / SvelteKit 2 and an ASP.NET Core backend on .NET 10 using Dapper.",
+                "Engineered the core portfolio allocation logic for MAP 2.0, translating AB's investment models into recommendations tailored to each client's goals and risk tolerance. Partnered with quantitative researchers on the Core Allocation Platform (CAP) and Capital Market Engine (CME).",
+                "Owned investment product data for MAP's fee calculations (ETF expense ratios, monthly TER updates, Morningstar data). Designed SQL Server stored procedures, functions, tables, and views, and led the firmwide rollout of performance-based fees (PBF2).",
+                "Deployed an MCP server on Azure Kubernetes Service (AKS) so an internal AI agent, Cursor, and Claude Code can access account details, retrieve portfolio allocations, and estimate fees.",
+                "Prototyped an agentic AI workflow on AB's internal AI platform (ABAI) that turns emailed client details and CAP model requirements into a proposed portfolio allocation.",
+                "Built end-to-end UI tests that Cursor agents run autonomously, plus reusable Cursor skills for product setup, fee updates, and validation, cutting engineering cycle time by 20%+ on measured tasks.",
+                "Replaced Microsoft LUIS with LLM-based intent recognition for the Sanford client-service chatbot, preserving existing business logic.",
               ]}
             />
             <Resumecontent
-              companyInfo="EFC Systems Inc - Brentwood, TN, USA"
-              title="Software Developer"
-              date="August 2017 - Current"
+              companyInfo="EFC Systems, Inc. - Brentwood, TN, USA"
+              title="Full Stack Developer"
+              date="August 2017 - November 2021"
               content={[
-                "ERP Applications on Desktop/Mobile/Tablet/Web Service Integration/Windows Service.",
-                "Developing, implementing and maintaining a windows desktop, service application: MerchantAg and MerchantSRV, primarily developed in .NET 4.8 and Microsoft SQL Server 2017.",
-                "Developing, implementing and maintaining an Android, iOS and UWP mobile application: MagMobile, developed in Xamarin 5.0.0 and Asp.Net WebApi 5.2.7.",
-                "Developing, implementing and maintaining an UWP application: MagExpress, developed in UWP 1.21.0 and Entity Framework Core 1.1.1.",
-                "Developing, implementing and maintaining public, internal APIs and APIs for third party integrations, primarily developed in Asp.Net Core 2.0.2.",
-                "Designing and Building Windwos Forms, mobile UI and Xaml Forms using infragistics UltimateUI for Windows Forms Xamarin Forms and WPF as UI layer/view.",
-                "Creating business logic, DTOs using C#, LINQ and SQL.",
-                "Responsible in developing Sql repositories, Queries, Stored Procedures and Indexes for database transactions on SQL Server 2019",
-                "Expert in creating reports using Crystal Reports and GrapeCity C1 Report.",
-                "In charge of the documentation and decoration of all public APIs within the organization using Swagger following OpenAPI 3.0 Specification.",
-                "Familiar with ReadyRoll and DbUp for database development and deployment.",
-                "Following TDD development process with writing test cases first and creating Unit Tests using MSTest.",
-                "Using Azure Devops, Microsoft Test Flight and Git for Continuous Integration, building and releasing process.",
-                "Working under Scrum team environment with sprint planning, daily stand up, efforts estimation, functional design, functional review and retrospective meetings during every Sprint, strictly following Agile mythology."
-              ]}
-            />
-            <Resumecontent
-              companyInfo="Marlabs Inc - Piscataway, NJ, USA"
-              title="Fullstack .NET Developer"
-              date="December 2016 - August 2017"
-              content={[
-                "An online web portal for customers to view their loan.",
-                "Participated in the development and implementation of the power web application primarily developed in ASP.NET 4.5 and React 15.3.0.",
-                "Designing and Building RESTful Web Services with ASP.NET Web API 2 hosted by IIS 8.0.",
-                "Developing Controllers, Models, DTOs and Business Logic using C#.",
-                "Involved in front end development using React 15.3.0, HTML5, CSS3, Bootstrap 3 and JavaScript.",
-                "Responsible in developing Queries, Stored Procedures, Views and Indexes using MS SQL on SQLServer 2014.",
-                "Involved in deploying the content Cloud platform on AWS using EC2, S3, CloudFront, Route 53, Certificate Manager, AWS Lambda and API Gateway.",
-                "Working under TDD environment and Unit Testing using NUnit.",
-                "Continuous Integration, building and release process using TFS 2013.",
-                "Active role in trouble shooting using Postman.",
-                "Performed production support and trouble shooting, including website/portal monitoring and maintenance while following Agile Methodology to produce high quality software and satisfying the customers",
-                "Using Google Visualization API creating the Data Visualization, Mapping, and Real-Time Visualization."
+                "Developed MerchantAg, a desktop ERP application for agricultural retailers, and MerchantSRV, a Windows service, using .NET Framework 4.8, WPF, XAML, and Infragistics controls.",
+                "Built MagMobile for Android, iOS, and Windows with Xamarin and ASP.NET Web API, and MagExpress for UWP using Entity Framework Core.",
+                "Built internal and public REST APIs in ASP.NET Core to integrate agricultural ERP systems, documented with Swagger and OpenAPI 3.0.",
+                "Built SQL Server repositories, stored procedures, and indexes for ERP transactions; implemented business rules in C# with LINQ and SQL.",
+                "Wrote unit tests with MSTest; used Azure DevOps and Git for CI and releases, Redgate ReadyRoll and DbUp for database deployments, and TestFlight for mobile builds.",
               ]}
             />
           </Col>
           <Col md={6} className="resume-right">
-            <h3 className="resume-title"></h3>
+            <h3 className="resume-title">Earlier Experience</h3>
+            <Resumecontent
+              companyInfo="Marlabs Inc. - Piscataway, NJ, USA"
+              title="Full Stack .NET Developer"
+              date="December 2016 - August 2017"
+              content={[
+                "Built loan detail screens for borrowers using ASP.NET, React, HTML5, CSS3, and Bootstrap.",
+              ]}
+            />
             <Resumecontent
               companyInfo="Dealfar LLC - Haslett, MI, USA"
               title=".NET Developer"
               date="May 2016 - December 2016"
               content={[
-                "An online insurance web portal.",
-                "Developed Razor views with strongly typed view models, helpers and partial views using ASP.NET MVC 4.0, CSS3, HTML5 and C#.",
-                "Implemented CRUD functionalities with MS SQL in ASP.NET MVC 5.2.",
-                "Created the Data access layer and Data transfer objects using C# and LINQ.",
-                "Created SQL queries, Stored Procedures, Views and Triggers in SQL.",
-                "Provided secure login functionality by implementing .NET Form-based Authenticationand Role Based Security that handles login checking for the manger/employee of a particular department or the administrator so that the user can update the proper information, day-by-day activities.",
-                "Followed Agile Methodology which involves daily Scrum meetings and Sprint meetings (planning, Review, Retro) to meet deadlines and expectations, programming using TDD process and continuous integration using the TFS 2013.",
+                "Implemented role-based access for an insurance portal using ASP.NET MVC and SQL Server.",
               ]}
             />
 
@@ -117,12 +73,12 @@ function Resume() {
             <Resumecontent
               companyInfo="New Jersey Institute of Technology - Newark, NJ, USA"
               date="September 2014 - May 2016"
-              content={["MASTER OF SCIENCE IN COMPUTER SCIENCE, GPA 3.80/4.00."]}
+              content={["Master of Science in Computer Science, GPA 3.80/4.00"]}
             />
             <Resumecontent
               companyInfo="Southwest University - Chongqing, China"
-              date="September 2010- June 2014"
-              content={["BACHELOR OF ENGINEERING IN ELECTRONIC SCIENCE AND TECHNOLOGY, GPA 3.20/4.00."]}
+              date="September 2010 - June 2014"
+              content={["Bachelor of Engineering in Electronic Science and Technology"]}
             />
           </Col>
         </Row>

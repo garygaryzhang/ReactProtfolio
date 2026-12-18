@@ -10,8 +10,8 @@ function AboutCard() {
           <p style={{ textAlign: "justify" }}>
             Hi Everyone, I am <span className="blue">Gary Zhang </span> <span className="grey">he/him </span>
             currently located in <span className="blue"> Nashville, TN, USA.</span>
-            <br />I am a software developer with 5+ industry experience, currentlu working for <a target="_blank" href="https://www.efcsystems.com/">EFC Systems, Inc.</a>
-            <br />I graduated from <a target="_blank" href="https://www.usnews.com/best-graduate-schools/top-science-schools/new-jersey-institute-of-technology-185828">New Jersey Institute of Technology</a> with a master degree of computer science.
+            <br />I am a Technical Lead and Senior Software Engineer with 10+ years in fintech and enterprise software, currently working at <a target="_blank" rel="noreferrer" href="https://www.alliancebernstein.com/">AllianceBernstein</a>.
+            <br />I graduated from <a target="_blank" rel="noreferrer" href="https://www.usnews.com/best-graduate-schools/top-science-schools/new-jersey-institute-of-technology-185828">New Jersey Institute of Technology</a> with a master degree of computer science.
             <br />
             Apart from coding, some other activities that I love to do!
           </p>
