@@ -7,12 +7,21 @@ import "@fontsource/geist-mono/500.css";
 import "./site.css";
 import Nav from "./site/Nav";
 import Hero from "./site/Hero";
-import { Metrics, Work, Experience, Stack, Activity, Archive, Contact } from "./site/Sections";
-import { useReveal, useTheme } from "./site/hooks";
+import {
+  Metrics,
+  Work,
+  Experience,
+  Stack,
+  Activity,
+  Archive,
+  Contact,
+} from "./site/Sections";
+import { usePointerEffects, useReveal, useTheme } from "./site/hooks";
 
 function App() {
   const [theme, toggleTheme] = useTheme();
   useReveal();
+  usePointerEffects();
 
   return (
     <>

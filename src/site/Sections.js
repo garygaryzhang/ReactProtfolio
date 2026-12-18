@@ -12,7 +12,7 @@ import {
   archive,
   profile,
 } from "../content";
-import { useLocalTime } from "./hooks";
+import { useCountUp, useLocalTime } from "./hooks";
 
 export function Section({ id, index, label, title, children, className = "" }) {
   return (
@@ -31,15 +31,26 @@ export function Section({ id, index, label, title, children, className = "" }) {
   );
 }
 
+function Metric({ value, label }) {
+  const ref = useRef(null);
+  const text = useCountUp(value, ref);
+  return (
+    <div className="metric" ref={ref}>
+      <dt className="metric__value">
+        <span aria-hidden="true">{text}</span>
+        <span className="sr-only">{value}</span>
+      </dt>
+      <dd className="metric__label">{label}</dd>
+    </div>
+  );
+}
+
 export function Metrics() {
   return (
     <div className="container">
       <dl className="metrics reveal">
         {metrics.map((m) => (
-          <div className="metric" key={m.label}>
-            <dt className="metric__value">{m.value}</dt>
-            <dd className="metric__label">{m.label}</dd>
-          </div>
+          <Metric key={m.label} value={m.value} label={m.label} />
         ))}
       </dl>
     </div>
@@ -65,9 +76,7 @@ function McpDiagram() {
         <span className="node">Claude Code</span>
       </div>
       <div className="mcp__wire" />
-      <div className="mcp__hub">
-        MCP server
-      </div>
+      <div className="mcp__hub">MCP server</div>
       <div className="mcp__wire" />
       <div className="mcp__row">
         <span className="node node--data">Portfolios</span>
