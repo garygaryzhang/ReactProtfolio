@@ -3,8 +3,9 @@
 
 <head>
   <meta charset="utf-8" />
-  <link rel="icon" href="%PUBLIC_URL%/favicon.ico" sizes="32x32" />
-  <link rel="icon" id="favicon" href="%PUBLIC_URL%/favicon.svg" type="image/svg+xml" />
+  <!-- ?v= forces browsers past icons cached under the same name. Bump it when the icons change. -->
+  <link rel="icon" href="%PUBLIC_URL%/favicon.ico?v=3" sizes="32x32" />
+  <link rel="icon" href="%PUBLIC_URL%/favicon.svg?v=3" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="%PUBLIC_URL%/apple-touch-icon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#0b0b0c" />
@@ -40,8 +41,10 @@
       } catch (e) {}
       root.setAttribute("data-theme", theme);
       if (theme === "dark") {
-        var icon = document.getElementById("favicon");
-        if (icon) icon.setAttribute("href", icon.getAttribute("href").replace("favicon.svg", "favicon-dark.svg"));
+        var icons = document.querySelectorAll('link[rel="icon"]');
+        for (var i = 0; i < icons.length; i++) {
+          icons[i].setAttribute("href", icons[i].getAttribute("href").replace("favicon.", "favicon-dark."));
+        }
       }
     })();
   </script>

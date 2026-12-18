@@ -40,21 +40,19 @@ function readStoredTheme() {
   return "dark";
 }
 
-// Swap the tab icon to match the theme. Replacing the <link> (rather than only
-// changing its href) makes every browser pick up the new icon right away.
+// Swap the tab icon (both the SVG and the .ico backup) to match the theme.
+// Replacing each <link>, rather than only changing its href, makes browsers
+// pick up the new icon right away.
 function setFavicon(theme) {
-  const icon = document.getElementById("favicon");
-  if (!icon) return;
-  const href = icon
-    .getAttribute("href")
-    .replace(
-      /favicon(-dark)?\.svg/,
-      theme === "dark" ? "favicon-dark.svg" : "favicon.svg",
-    );
-  if (href === icon.getAttribute("href")) return;
-  const next = icon.cloneNode();
-  next.setAttribute("href", href);
-  icon.replaceWith(next);
+  const name = theme === "dark" ? "favicon-dark." : "favicon.";
+  document.querySelectorAll('link[rel="icon"]').forEach((icon) => {
+    const current = icon.getAttribute("href");
+    const href = current.replace(/favicon(-dark)?\./, name);
+    if (href === current) return;
+    const next = icon.cloneNode();
+    next.setAttribute("href", href);
+    icon.replaceWith(next);
+  });
 }
 
 // Dark by default, follows the visitor's system setting, remembers their toggle.
