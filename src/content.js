@@ -19,7 +19,6 @@ export const hero = {
   headlineAccent: "and the AI agents that work inside them.",
   summary:
     "Technical Lead and Senior Software Engineer with 10+ years in fintech and enterprise software. I lead the team behind the portfolio construction and fee platform for AllianceBernstein's $165B private wealth business.",
-  now: "Bringing our portfolio platform to the web on .NET 10 and Svelte 5.",
 };
 
 export const metrics = [

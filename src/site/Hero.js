@@ -46,16 +46,9 @@ function Hero() {
           </div>
         </div>
 
-        <figure className="portrait enter" style={{ "--d": "200ms" }}>
+        <div className="portrait enter" style={{ "--d": "200ms" }}>
           <img src={portrait} alt={`Portrait of ${profile.name}`} />
-          <figcaption className="portrait__caption">
-            <span className="portrait__now">
-              <span className="live-dot" aria-hidden="true" />
-              Now
-            </span>
-            {hero.now}
-          </figcaption>
-        </figure>
+        </div>
       </div>
     </section>
   );
