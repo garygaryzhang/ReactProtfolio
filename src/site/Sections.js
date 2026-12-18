@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import { FiArrowUpRight, FiMail, FiLinkedin, FiGithub } from "react-icons/fi";
-import GitHubCalendar from "react-github-calendar";
+import ActivityCalendar, {
+  Skeleton as CalendarSkeleton,
+} from "react-activity-calendar";
 import {
   metrics,
   work,
@@ -78,7 +80,12 @@ function McpDiagram() {
 
 export function Work() {
   return (
-    <Section id="work" index="01" label="Selected work" title="What I'm building now">
+    <Section
+      id="work"
+      index="01"
+      label="Selected work"
+      title="What I'm building now"
+    >
       <div className="bento">
         {work.map((w, i) => (
           <article
@@ -131,7 +138,12 @@ export function Work() {
 
 export function Experience() {
   return (
-    <Section id="experience" index="02" label="Experience" title="Ten years of shipping">
+    <Section
+      id="experience"
+      index="02"
+      label="Experience"
+      title="Ten years of shipping"
+    >
       <ol className="timeline">
         {experience.map((job) => (
           <li className="job reveal" key={job.company}>
@@ -174,7 +186,11 @@ export function Stack() {
     <Section id="stack" index="03" label="Stack" title="Tools I reach for">
       <div className="stack">
         {stack.map((g, i) => (
-          <div className="stack__group reveal" key={g.group} style={{ "--d": `${(i % 3) * 60}ms` }}>
+          <div
+            className="stack__group reveal"
+            key={g.group}
+            style={{ "--d": `${(i % 3) * 60}ms` }}
+          >
             <span className="stack__name">{g.group}</span>
             <Tags items={g.items} />
           </div>
@@ -185,13 +201,27 @@ export function Stack() {
 }
 
 const calendarThemes = {
-  dark: { level0: "#18181b", level1: "#14532d", level2: "#15803d", level3: "#22c55e", level4: "#86efac" },
-  light: { level0: "#ececea", level1: "#bbf7d0", level2: "#4ade80", level3: "#16a34a", level4: "#14532d" },
+  dark: {
+    level0: "#18181b",
+    level1: "#14532d",
+    level2: "#15803d",
+    level3: "#22c55e",
+    level4: "#86efac",
+  },
+  light: {
+    level0: "#ececea",
+    level1: "#bbf7d0",
+    level2: "#4ade80",
+    level3: "#16a34a",
+    level4: "#14532d",
+  },
 };
 
 function useIsNarrow(maxWidth) {
   const query = `(max-width: ${maxWidth}px)`;
-  const [narrow, setNarrow] = useState(() => !!window.matchMedia && window.matchMedia(query).matches);
+  const [narrow, setNarrow] = useState(
+    () => !!window.matchMedia && window.matchMedia(query).matches,
+  );
   useEffect(() => {
     if (!window.matchMedia) return undefined;
     const mq = window.matchMedia(query);
@@ -202,10 +232,56 @@ function useIsNarrow(maxWidth) {
   return narrow;
 }
 
+const CONTRIBUTIONS_API = "https://github-contributions-api.jogruber.de/v4/";
+
+// Loads the last year of public GitHub contributions. Any failure (service down,
+// blocked, slow or empty) ends in "error" so the section can show a fallback.
+function useContributions(username) {
+  const [state, setState] = useState({ status: "loading", days: null });
+
+  useEffect(() => {
+    let alive = true;
+    if (typeof window.fetch !== "function") {
+      setState({ status: "error", days: null });
+      return undefined;
+    }
+    const ctrl = "AbortController" in window ? new AbortController() : null;
+    const timer = setTimeout(() => ctrl && ctrl.abort(), 10000);
+    window
+      .fetch(
+        `${CONTRIBUTIONS_API}${username}?y=last`,
+        ctrl ? { signal: ctrl.signal } : undefined,
+      )
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((json) => {
+        const days = Array.isArray(json && json.contributions)
+          ? json.contributions
+          : [];
+        if (!days.length) throw new Error("No contribution data");
+        if (alive) setState({ status: "ready", days });
+      })
+      .catch(() => {
+        if (alive) setState({ status: "error", days: null });
+      })
+      .finally(() => clearTimeout(timer));
+    return () => {
+      alive = false;
+      clearTimeout(timer);
+      if (ctrl) ctrl.abort();
+    };
+  }, [username]);
+
+  return state;
+}
+
 export function Activity({ theme }) {
   const narrow = useIsNarrow(760);
   const scroller = useRef(null);
   const inner = useRef(null);
+  const { status, days } = useContributions("garygaryzhang");
 
   // On small screens the calendar scrolls sideways; start at the most recent weeks.
   useEffect(() => {
@@ -220,17 +296,46 @@ export function Activity({ theme }) {
 
   return (
     <Section id="activity" index="04" label="Activity" title="Commit history">
-      <div className="activity reveal" ref={scroller}>
-        <div className="activity__inner" ref={inner}>
-          <GitHubCalendar
-            username="garygaryzhang"
-            blockSize={narrow ? 11 : 15}
-            blockMargin={4}
-            fontSize={13}
-            theme={calendarThemes[theme]}
-            color="currentColor"
-          />
-        </div>
+      <div className="reveal">
+        {status === "error" ? (
+          <div className="activity activity--fallback">
+            <p>Commit history couldn't load right now.</p>
+            <a
+              className="btn btn--small"
+              href={profile.links.github}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <FiGithub /> View my activity on GitHub <FiArrowUpRight />
+            </a>
+          </div>
+        ) : (
+          <div className="activity" ref={scroller}>
+            <div className="activity__inner" ref={inner}>
+              {status === "ready" ? (
+                <ActivityCalendar
+                  data={days}
+                  blockSize={narrow ? 11 : 15}
+                  blockMargin={4}
+                  fontSize={13}
+                  theme={calendarThemes[theme]}
+                  totalCount={days.reduce((sum, d) => sum + d.count, 0)}
+                  labels={{
+                    totalCount: "{{count}} contributions in the last year",
+                  }}
+                />
+              ) : (
+                <CalendarSkeleton
+                  loading
+                  blockSize={narrow ? 11 : 15}
+                  blockMargin={4}
+                  fontSize={13}
+                  theme={calendarThemes[theme]}
+                />
+              )}
+            </div>
+          </div>
+        )}
       </div>
     </Section>
   );
@@ -242,7 +347,12 @@ export function Archive() {
       <ul className="archive reveal">
         {archive.map((a) => (
           <li key={a.title}>
-            <a href={a.link} target="_blank" rel="noreferrer" className="archive__row">
+            <a
+              href={a.link}
+              target="_blank"
+              rel="noreferrer"
+              className="archive__row"
+            >
               <span className="archive__title">{a.title}</span>
               <span className="archive__detail">{a.detail}</span>
               <span className="archive__stack">{a.stack}</span>
@@ -271,16 +381,28 @@ export function Contact() {
             <a className="btn btn--primary" href={`mailto:${profile.email}`}>
               <FiMail /> {profile.email}
             </a>
-            <a className="btn" href={profile.links.linkedin} target="_blank" rel="noreferrer">
+            <a
+              className="btn"
+              href={profile.links.linkedin}
+              target="_blank"
+              rel="noreferrer"
+            >
               <FiLinkedin /> LinkedIn
             </a>
-            <a className="btn" href={profile.links.github} target="_blank" rel="noreferrer">
+            <a
+              className="btn"
+              href={profile.links.github}
+              target="_blank"
+              rel="noreferrer"
+            >
               <FiGithub /> GitHub
             </a>
           </div>
         </div>
         <div className="footer">
-          <span>© {new Date().getFullYear()} {profile.name}</span>
+          <span>
+            © {new Date().getFullYear()} {profile.name}
+          </span>
           <span className="footer__time">
             <span className="live-dot" aria-hidden="true" />
             {time} in Nashville

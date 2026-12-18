@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { FiSun, FiMoon, FiArrowDownRight } from "react-icons/fi";
+import { FiSun, FiMoon, FiArrowUpRight } from "react-icons/fi";
 import { profile } from "../content";
-import resumePdf from "../Assets/Resume.pdf";
 
 const links = [
   { href: "#work", label: "Work" },
@@ -43,8 +42,8 @@ function Nav({ theme, onToggleTheme }) {
           >
             {theme === "dark" ? <FiSun /> : <FiMoon />}
           </button>
-          <a className="btn btn--small" href={resumePdf} target="_blank" rel="noreferrer">
-            Résumé <FiArrowDownRight />
+          <a className="btn btn--small" href={profile.links.linkedin} target="_blank" rel="noreferrer">
+            LinkedIn <FiArrowUpRight />
           </a>
         </div>
       </div>

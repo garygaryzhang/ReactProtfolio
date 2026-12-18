@@ -18,8 +18,8 @@ export const hero = {
   headline: "I build fintech platforms",
   headlineAccent: "and the AI agents that work inside them.",
   summary:
-    "Technical Lead and Senior Software Engineer with 10+ years in fintech and enterprise software. I lead the team behind MAP, the portfolio construction and fee platform for AllianceBernstein's $165B private wealth business.",
-  now: "Bringing MAP 2.0 to the web on .NET 10 and Svelte 5.",
+    "Technical Lead and Senior Software Engineer with 10+ years in fintech and enterprise software. I lead the team behind the portfolio construction and fee platform for AllianceBernstein's $165B private wealth business.",
+  now: "Bringing our portfolio platform to the web on .NET 10 and Svelte 5.",
 };
 
 export const metrics = [
@@ -33,9 +33,9 @@ export const work = [
   {
     id: "map",
     kicker: "Portfolio construction · Fees",
-    title: "MAP 2.0",
+    title: "Next-generation portfolio platform",
     body:
-      "Engineered the core portfolio allocation logic, translating AllianceBernstein's investment models into recommendations tailored to each client's goals and risk tolerance. Now bringing MAP to the web.",
+      "Engineered the core portfolio allocation logic, translating AllianceBernstein's investment models into recommendations tailored to each client's goals and risk tolerance. Now bringing the platform to the web.",
     tags: ["Svelte 5", "SvelteKit 2", "ASP.NET Core", ".NET 10", "Dapper", "SQL Server"],
     size: "wide",
   },
@@ -52,27 +52,27 @@ export const work = [
   {
     id: "mcp",
     kicker: "AI agents · Cloud",
-    title: "MCP server on AKS",
+    title: "MCP server for AI assistants",
     body:
-      "Gives an internal AI agent, Cursor and Claude Code access to account details, portfolio allocations and fee estimates.",
-    tags: ["MCP", "Azure Kubernetes Service", "LLMs"],
+      "Connects an internal AI agent, Cursor and Claude Code to portfolio and fee data, so they can answer questions and estimate fees.",
+    tags: ["MCP", "Kubernetes", "Azure", "LLMs"],
   },
   {
     id: "agentic",
     kicker: "Agentic workflow",
     title: "Email to allocation",
     body:
-      "Prototyped on AB's internal AI platform: turns emailed client details and CAP model requirements into a proposed portfolio allocation.",
-    flow: ["Client email", "CAP model", "Proposed allocation"],
-    tags: ["ABAI", "LLMs"],
+      "Prototyped on the firm's internal AI platform: turns emailed client details and model requirements into a proposed portfolio allocation.",
+    flow: ["Client email", "Model requirements", "Proposed allocation"],
+    tags: ["Agentic AI", "LLMs"],
   },
   {
     id: "nlp",
     kicker: "NLP · Client service",
     title: "LLM intent recognition",
     body:
-      "Replaced Microsoft LUIS with LLM-based intent recognition for the Sanford client-service chatbot, keeping its existing business logic intact.",
-    tags: ["LLMs", "Azure CLU", "ABAI"],
+      "Replaced Microsoft LUIS with LLM-based intent recognition for a client-service chatbot, keeping its existing business logic intact.",
+    tags: ["LLMs", "NLP", "Azure AI"],
   },
 ];
 
@@ -84,10 +84,10 @@ export const experience = [
     note: "Promoted in 2025",
     period: "Nov 2021 — Present",
     points: [
-      "Lead the five-person team behind MAP: guide architecture decisions, assess release readiness and review every pull request.",
-      "Partnered with quantitative researchers on the Core Allocation Platform (CAP) and Capital Market Engine (CME).",
-      "Led the firmwide rollout of performance-based fees (PBF2) with AB's fee department.",
-      "AB's lead in the 2025 AB/Equitable innovation program (H-Labs IV); both proposals reached the final presentation.",
+      "Lead the five-person team behind the portfolio construction and fee platform: guide architecture decisions, assess release readiness and review every pull request.",
+      "Partnered with quantitative researchers on the firm's client allocation and capital-markets tools.",
+      "Led the firmwide rollout of performance-based fees with AB's fee department.",
+      "AB's lead in a 2025 AB/Equitable innovation program; both of our AI proposals reached the final presentation.",
     ],
     tags: ["C#", ".NET 10", "WPF", "Svelte", "SQL Server", "Azure", "MCP"],
   },

@@ -1,9 +1,8 @@
 import React from "react";
-import { FiArrowDown, FiDownload, FiGithub, FiLinkedin } from "react-icons/fi";
+import { FiArrowDown, FiGithub, FiLinkedin } from "react-icons/fi";
 import { hero, profile } from "../content";
 import { XIcon } from "./Icons";
 import portrait from "../Assets/portrait.jpg";
-import resumePdf from "../Assets/Resume.pdf";
 
 function Hero() {
   return (
@@ -33,15 +32,12 @@ function Hero() {
             <a className="btn btn--primary" href="#work">
               See my work <FiArrowDown />
             </a>
-            <a className="btn" href={resumePdf} target="_blank" rel="noreferrer">
-              <FiDownload /> Download résumé
+            <a className="btn" href={profile.links.linkedin} target="_blank" rel="noreferrer">
+              <FiLinkedin /> View LinkedIn
             </a>
             <div className="hero__social">
               <a href={profile.links.github} target="_blank" rel="noreferrer" aria-label="GitHub">
                 <FiGithub />
-              </a>
-              <a href={profile.links.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
-                <FiLinkedin />
               </a>
               <a href={profile.links.x} target="_blank" rel="noreferrer" aria-label="X">
                 <XIcon />
