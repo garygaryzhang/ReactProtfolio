@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8" />
   <link rel="icon" href="%PUBLIC_URL%/favicon.ico" sizes="32x32" />
-  <link rel="icon" href="%PUBLIC_URL%/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" id="favicon" href="%PUBLIC_URL%/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="%PUBLIC_URL%/apple-touch-icon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#0b0b0c" />
@@ -39,6 +39,10 @@
         }
       } catch (e) {}
       root.setAttribute("data-theme", theme);
+      if (theme === "dark") {
+        var icon = document.getElementById("favicon");
+        if (icon) icon.setAttribute("href", icon.getAttribute("href").replace("favicon.svg", "favicon-dark.svg"));
+      }
     })();
   </script>
 </head>

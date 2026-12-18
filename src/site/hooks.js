@@ -17,7 +17,7 @@ export function useReveal() {
           }
         });
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
     );
     nodes.forEach((n) => io.observe(n));
     return () => io.disconnect();
@@ -31,10 +31,30 @@ function readStoredTheme() {
   } catch (e) {
     // Storage can be unavailable (private mode, blocked cookies).
   }
-  if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+  if (
+    window.matchMedia &&
+    window.matchMedia("(prefers-color-scheme: light)").matches
+  ) {
     return "light";
   }
   return "dark";
+}
+
+// Swap the tab icon to match the theme. Replacing the <link> (rather than only
+// changing its href) makes every browser pick up the new icon right away.
+function setFavicon(theme) {
+  const icon = document.getElementById("favicon");
+  if (!icon) return;
+  const href = icon
+    .getAttribute("href")
+    .replace(
+      /favicon(-dark)?\.svg/,
+      theme === "dark" ? "favicon-dark.svg" : "favicon.svg",
+    );
+  if (href === icon.getAttribute("href")) return;
+  const next = icon.cloneNode();
+  next.setAttribute("href", href);
+  icon.replaceWith(next);
 }
 
 // Dark by default, follows the visitor's system setting, remembers their toggle.
@@ -44,7 +64,9 @@ export function useTheme() {
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", theme === "dark" ? "#0b0b0c" : "#fafaf9");
+    if (meta)
+      meta.setAttribute("content", theme === "dark" ? "#0b0b0c" : "#fafaf9");
+    setFavicon(theme);
   }, [theme]);
 
   const toggle = () => {
