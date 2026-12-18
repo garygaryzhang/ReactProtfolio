@@ -627,7 +627,7 @@ em {
   font-size: 14px;
 }
 
-/* Allocation diagram (portfolio platform card) */
+/* Allocation diagram (wealth planning card) */
 .alloc {
   display: flex;
   flex-direction: column;
@@ -751,10 +751,6 @@ em {
   box-shadow: 0 0 0 4px var(--accent-soft);
   color: var(--text);
   white-space: nowrap;
-}
-
-.mcp__hub-sub {
-  color: var(--text-3);
 }
 
 /* Agentic flow: vertical stepper */

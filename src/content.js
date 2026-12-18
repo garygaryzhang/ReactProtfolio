@@ -18,7 +18,7 @@ export const hero = {
   headline: "I build fintech platforms",
   headlineAccent: "and the AI agents that work inside them.",
   summary:
-    "Technical Lead and Senior Software Engineer with 10+ years in fintech and enterprise software. I lead the team behind the portfolio construction and fee platform for AllianceBernstein's $165B private wealth business.",
+    "Technical Lead and Senior Software Engineer with 10+ years in fintech and enterprise software. I lead the team building the wealth planning platform for AllianceBernstein's $165B private wealth business.",
 };
 
 export const metrics = [
@@ -31,8 +31,8 @@ export const metrics = [
 export const work = [
   {
     id: "map",
-    kicker: "Portfolio construction · Fees",
-    title: "Next-generation portfolio platform",
+    kicker: "Wealth planning · Portfolio modeling",
+    title: "Next-generation wealth planning platform",
     body:
       "Engineered the core portfolio allocation logic, translating AllianceBernstein's investment models into recommendations tailored to each client's goals and risk tolerance. Now bringing the platform to the web.",
     tags: ["Svelte 5", "SvelteKit 2", "ASP.NET Core", ".NET 10", "Dapper", "SQL Server"],
@@ -83,7 +83,8 @@ export const experience = [
     note: "Promoted in 2025",
     period: "Nov 2021 — Present",
     points: [
-      "Lead the five-person team behind the portfolio construction and fee platform: guide architecture decisions, assess release readiness and review every pull request.",
+      "Lead the five-person team building the wealth planning platform, overseeing architecture, technical design, code reviews and production releases.",
+      "Mentor developers on software design, coding standards and engineering best practices, and train the team on investment product configuration and fee structures.",
       "Partnered with quantitative researchers on the firm's client allocation and capital-markets tools.",
       "Led the firmwide rollout of performance-based fees with AB's fee department.",
       "AB's lead in a 2025 AB/Equitable innovation program; both of our AI proposals reached the final presentation.",

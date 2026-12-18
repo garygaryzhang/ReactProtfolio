@@ -66,11 +66,11 @@ function McpDiagram() {
       </div>
       <div className="mcp__wire" />
       <div className="mcp__hub">
-        MCP server <span className="mcp__hub-sub">· AKS</span>
+        MCP server
       </div>
       <div className="mcp__wire" />
       <div className="mcp__row">
-        <span className="node node--data">Accounts</span>
+        <span className="node node--data">Portfolios</span>
         <span className="node node--data">Allocations</span>
         <span className="node node--data">Fees</span>
       </div>
