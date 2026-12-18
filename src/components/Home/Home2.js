@@ -20,28 +20,29 @@ function Home2() {
               About Me
             </h1>
             <p className="home-about-body">
-              Application Developer, Software Engineer or Code Farmer you name it.
+              Technical Lead and Senior Software Engineer with{" "}
+              <b className="blue">10+ years</b> building fintech and enterprise software.
               <br />
-              <br />Launguages I'm using
+              <br />
+              Today I lead the team building{" "}
               <i>
-                <b className="blue"> C#, VB, MSSQL, C++, Javascript. </b>
+                <b className="blue">AllianceBernstein's portfolio construction and fee platform</b>
               </i>
+              , from portfolio allocation logic to production releases.
               <br />
               <br />
-              My field of Interest's are building &nbsp;
+              My core stack is
               <i>
-                <b className="blue">Mobile, Desktop, Cloud and PWA Technologies and Products </b>
+                <b className="blue"> C#/.NET 10, ASP.NET Core, SQL Server, Python, and Svelte</b>
               </i>
+              , running on <b className="blue">Azure</b>.
               <br />
               <br />
-              I also apply my passion for developing products
-              with <b className="blue">.NET & .NET Core</b> and
+              I'm most excited about{" "}
               <i>
-                <b className="blue">
-                  {" "}
-                  everything around Xamarin
-                </b>
+                <b className="blue">AI agents, LLMs, and MCP</b>
               </i>
+              , using them to ship faster and to build tools that put real data in front of AI assistants.
               <br />
               <br />
               Leaving comfort zones and pushing yourself, that's the only way.
