@@ -1,8 +1,8 @@
 {
   "files": {
     "main.css": "/static/css/main.f32883bb.chunk.css",
-    "main.js": "/static/js/main.637d8401.chunk.js",
-    "main.js.map": "/static/js/main.637d8401.chunk.js.map",
+    "main.js": "/static/js/main.6152ee5d.chunk.js",
+    "main.js.map": "/static/js/main.6152ee5d.chunk.js.map",
     "runtime-main.js": "/static/js/runtime-main.4d94cae5.js",
     "runtime-main.js.map": "/static/js/runtime-main.4d94cae5.js.map",
     "static/css/2.e0af7871.chunk.css": "/static/css/2.e0af7871.chunk.css",
@@ -17,13 +17,13 @@
     "static/media/400.css": "/static/media/geist-sans-latin-400-normal.fdd1e0fe.woff",
     "static/media/500.css": "/static/media/geist-sans-latin-500-normal.9b60f3f5.woff",
     "static/media/600.css": "/static/media/geist-sans-latin-600-normal.c69cc769.woff",
-    "static/media/portrait.e4e42a85.jpg": "/static/media/portrait.e4e42a85.jpg"
+    "static/media/portrait.6ec94f3b.jpg": "/static/media/portrait.6ec94f3b.jpg"
   },
   "entrypoints": [
     "static/js/runtime-main.4d94cae5.js",
     "static/css/2.e0af7871.chunk.css",
     "static/js/2.963506c5.chunk.js",
     "static/css/main.f32883bb.chunk.css",
-    "static/js/main.637d8401.chunk.js"
+    "static/js/main.6152ee5d.chunk.js"
   ]
 }
